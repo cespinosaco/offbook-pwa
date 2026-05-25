@@ -1,0 +1,94 @@
+.books-page {
+  max-width: 1400px;
+
+  margin: auto;
+
+  padding: 56px;
+}
+
+.books-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 48px;
+}
+
+.books-header h1 {
+  font-size: 4rem;
+
+  margin: 0;
+
+  font-weight: 700;
+
+  letter-spacing: -2px;
+}
+
+.books-header p {
+  color: var(--muted);
+
+  max-width: 600px;
+
+  margin-top: 12px;
+
+  line-height: 1.7;
+}
+
+.view-actions {
+  display: flex;
+
+  gap: 12px;
+}
+
+.cards-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+  gap: 32px;
+}
+
+.spinner-container {
+  display: flex;
+
+  justify-content: center;
+
+  padding: 100px;
+}
+
+@media (max-width: 900px) {
+  .books-page {
+    padding: 24px;
+  }
+
+  .books-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .books-header h1 {
+    font-size: 2.6rem;
+  }
+}
+
+.offbook-loader {
+  width: 56px;
+  height: 56px;
+
+  border: 3px solid rgba(255, 255, 255, 0.14);
+
+  border-top-color: var(--accent);
+
+  border-radius: 50%;
+
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

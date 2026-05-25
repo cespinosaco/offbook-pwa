@@ -1,0 +1,32 @@
+<section class="books-page">
+  <header class="books-header">
+    <div>
+      <h1>OffBook</h1>
+      <p>
+        Descobreix llibres alternatius, editorials independents i lectures fora del circuit habitual
+      </p>
+    </div>
+
+    <div class="view-actions">
+      <button mat-raised-button color="primary" (click)="showCards()">Cards</button>
+
+      <button mat-raised-button color="accent" (click)="showGrid()">Taula</button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="spinner-container">
+      <div class="offbook-loader"></div>
+    </div>
+  } @else {
+    @if (viewMode() === 'cards') {
+      <div class="cards-grid">
+        @for (book of books(); track book.key) {
+          <app-book-card [book]="book"></app-book-card>
+        }
+      </div>
+    } @else {
+      <app-book-grid [books]="books()"></app-book-grid>
+    }
+  }
+</section>

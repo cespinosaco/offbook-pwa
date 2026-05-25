@@ -1,0 +1,70 @@
+<section class="detail-page">
+  @if (book(); as selectedBook) {
+    <header class="detail-header">
+      <div>
+        <h1>{{ selectedBook.title }}</h1>
+
+        @if (selectedBook.author_name?.length) {
+          <p>{{ selectedBook.author_name?.[0] }}</p>
+        } @else {
+          <p>Autor desconegut</p>
+        }
+      </div>
+
+      <button mat-raised-button color="primary" (click)="back()">Back</button>
+    </header>
+
+    <div class="detail-content">
+      <img [src]="coverUrl" [alt]="selectedBook.title" />
+
+      <div class="detail-summary">
+        @if (selectedBook.first_publish_year) {
+          <p>
+            <strong>Primera publicació:</strong>
+            {{ selectedBook.first_publish_year }}
+          </p>
+        }
+
+        <button mat-stroked-button color="accent" (click)="toggleDetails()">
+          Show all details
+        </button>
+
+        @if (showDetails()) {
+          <mat-accordion class="details-accordion">
+            <mat-expansion-panel expanded>
+              <mat-expansion-panel-header>
+                <mat-panel-title> Informació bibliogràfica </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <p>
+                <strong>Clau:</strong>
+                {{ selectedBook.key }}
+              </p>
+
+              <p>
+                <strong>Edicions:</strong>
+                {{ selectedBook.edition_count || 'No disponible' }}
+              </p>
+
+              <p>
+                <strong>Idiomes:</strong>
+                {{ selectedBook.language?.slice(0, 5)?.join(', ') || 'No disponible' }}
+              </p>
+
+              <p>
+                <strong>ID de portada:</strong>
+                {{ selectedBook.cover_i || 'No disponible' }}
+              </p>
+            </mat-expansion-panel>
+          </mat-accordion>
+        }
+      </div>
+    </div>
+  } @else {
+    <section class="detail-page">
+      <p>No s’ha pogut carregar el detall del llibre en mode offline.</p>
+
+      <button mat-raised-button color="primary" (click)="back()">Tornar al catàleg</button>
+    </section>
+  }
+</section>

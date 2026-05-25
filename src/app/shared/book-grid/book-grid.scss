@@ -1,0 +1,39 @@
+.books-table {
+  width: 100%;
+
+  background: #181818;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+}
+
+.mat-mdc-header-cell {
+  color: var(--accent);
+
+  font-weight: 700;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mat-mdc-cell {
+  color: var(--text);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.table-row {
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+a {
+  color: var(--text);
+
+  font-weight: 600;
+}

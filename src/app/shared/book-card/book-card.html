@@ -1,0 +1,25 @@
+<mat-card class="book-card" [routerLink]="['/books', bookId]">
+  <div class="cover-wrapper">
+    <img mat-card-image [src]="coverUrl" [alt]="book.title" />
+
+    <div class="overlay"></div>
+
+    <div class="card-content">
+      @if (book.first_publish_year) {
+        <span class="year">
+          {{ book.first_publish_year }}
+        </span>
+      }
+
+      <h2>
+        {{ book.title }}
+      </h2>
+
+      @if (book.author_name?.length) {
+        <p>
+          {{ book.author_name?.[0] }}
+        </p>
+      }
+    </div>
+  </div>
+</mat-card>

@@ -1,0 +1,118 @@
+.book-card {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+
+  height: 460px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+
+  filter: brightness(1.08);
+}
+
+.cover-wrapper {
+  position: relative;
+
+  height: 100%;
+}
+
+.cover-wrapper img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.15) 50%, transparent);
+}
+
+.card-content {
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: 0;
+
+  padding: 22px;
+
+  z-index: 2;
+}
+
+.year {
+  display: inline-flex;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(10px);
+
+  font-size: 0.8rem;
+
+  margin-bottom: 14px;
+}
+
+.card-content h2 {
+  margin: 0;
+
+  font-size: 1.25rem;
+
+  line-height: 1.25;
+
+  color: white;
+
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+.card-content p {
+  margin-top: 10px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.95rem;
+
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+mat-card-content,
+mat-card-actions {
+  display: none;
+}
